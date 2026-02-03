@@ -3,8 +3,8 @@ import heroBurger from '@/assets/hero-burger.jpg';
 
 const HeroSection = () => {
   return (
-    <section id="inicio" className="relative min-h-screen flex items-center bg-concrete overflow-hidden">
-      {/* Background Image */}
+    <section id="inicio" className="relative min-h-screen flex items-center bg-background overflow-hidden">
+      {/* Background Image - More visible */}
       <div className="absolute inset-0">
         <motion.img
           initial={{ scale: 1.1 }}
@@ -12,10 +12,11 @@ const HeroSection = () => {
           transition={{ duration: 1.5, ease: 'easeOut' }}
           src={heroBurger}
           alt="Hambúrguer Black Beef"
-          className="w-full h-full object-cover opacity-30"
+          className="w-full h-full object-cover opacity-50"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/60" />
+        {/* Lighter gradient for better burger visibility */}
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-background/40" />
       </div>
 
       {/* Content */}
@@ -26,7 +27,7 @@ const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <span className="font-heading text-primary text-xl tracking-widest uppercase">
+            <span className="font-heading text-accent text-lg tracking-widest uppercase">
               Desde 2020
             </span>
           </motion.div>

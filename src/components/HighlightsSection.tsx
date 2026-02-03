@@ -1,50 +1,44 @@
 import { Flame, Beef, CircleDot } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 
 const highlights = [
   {
     icon: Beef,
-    title: 'Carne Smash na Chapa',
-    description: 'Técnica smash para máximo sabor e crocância',
+    title: 'Smash na Chapa',
+    description: 'Técnica smash para máximo sabor e crocância na borda',
   },
   {
     icon: Flame,
-    title: 'Grelha de Verdade',
-    description: 'Fogo alto, selagem perfeita, suculência garantida',
+    title: 'Fogo Alto',
+    description: 'Selagem perfeita que mantém todo o suco da carne',
   },
   {
     icon: CircleDot,
-    title: 'Queijo Derretido Real',
-    description: 'Cheddar e american cheese derretendo na hora',
+    title: 'Queijo Real',
+    description: 'Cheddar e american cheese derretendo na hora certa',
   },
 ];
 
 const HighlightsSection = () => {
   return (
-    <section className="py-20 bg-concrete relative">
+    <section className="py-24 bg-concrete relative">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-3 gap-8">
           {highlights.map((item, index) => (
-            <div
-              key={item.title}
-              className="card-industrial group animate-fade-in"
-              style={{ animationDelay: `${index * 0.15}s` }}
-            >
-              <div className="flex items-center gap-4 mb-4">
-                <div className="p-3 bg-primary/10 border-2 border-primary/30 group-hover:border-primary transition-colors">
-                  <item.icon className="w-8 h-8 text-primary" />
+            <ScrollReveal key={item.title} delay={index * 0.15} direction="up">
+              <div className="card-industrial group text-center md:text-left">
+                <div className="inline-flex p-4 bg-primary/10 border-2 border-primary/30 group-hover:border-primary transition-colors mb-6">
+                  <item.icon className="w-10 h-10 text-primary" />
                 </div>
-                <h3 className="font-heading text-2xl text-foreground uppercase">
+                <h3 className="font-heading text-2xl text-foreground uppercase mb-3">
                   {item.title}
                 </h3>
+                <p className="text-muted-foreground leading-relaxed">{item.description}</p>
               </div>
-              <p className="text-muted-foreground">{item.description}</p>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>
-
-      {/* Divider */}
-      <div className="divider-industrial mt-20" />
     </section>
   );
 };

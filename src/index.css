@@ -1,88 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Industrial Dark Theme */
+    --background: 0 0% 5%;
+    --foreground: 0 0% 95%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 95%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Burnt Yellow - Primary */
+    --primary: 42 85% 45%;
+    --primary-foreground: 0 0% 5%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Concrete Gray - Secondary */
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 90%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Muted concrete */
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Red accent */
+    --accent: 0 75% 50%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 42 85% 45%;
 
-    --radius: 0.5rem;
+    --radius: 0px;
+
+    /* Custom glow effects */
+    --glow-yellow: 0 0 20px hsl(42 85% 45% / 0.5);
+    --glow-red: 0 0 20px hsl(0 75% 50% / 0.5);
+    --glow-weak: 0 0 10px hsl(42 85% 45% / 0.3);
+
+    /* Concrete texture overlay */
+    --concrete-overlay: linear-gradient(
+      135deg,
+      hsl(0 0% 8%) 0%,
+      hsl(0 0% 5%) 50%,
+      hsl(0 0% 10%) 100%
+    );
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --background: 0 0% 5%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 42 85% 45%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 75% 50%;
+    --accent-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 42 85% 45%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -100,6 +99,157 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Typography classes */
+  .font-display {
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  .font-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer components {
+  /* Industrial button styles */
+  .btn-industrial {
+    @apply relative px-8 py-4 font-heading text-lg uppercase tracking-wider;
+    @apply border-2 border-primary bg-transparent text-primary;
+    @apply transition-all duration-300;
+    box-shadow: var(--glow-weak);
+  }
+
+  .btn-industrial:hover {
+    @apply bg-primary text-primary-foreground;
+    box-shadow: var(--glow-yellow);
+  }
+
+  .btn-industrial-filled {
+    @apply relative px-8 py-4 font-heading text-lg uppercase tracking-wider;
+    @apply border-2 border-primary bg-primary text-primary-foreground;
+    @apply transition-all duration-300;
+    box-shadow: var(--glow-yellow);
+  }
+
+  .btn-industrial-filled:hover {
+    @apply bg-transparent text-primary;
+    box-shadow: var(--glow-weak);
+  }
+
+  .btn-industrial-red {
+    @apply relative px-8 py-4 font-heading text-lg uppercase tracking-wider;
+    @apply border-2 border-accent bg-accent text-accent-foreground;
+    @apply transition-all duration-300;
+    box-shadow: var(--glow-red);
+  }
+
+  .btn-industrial-red:hover {
+    @apply bg-transparent text-accent;
+  }
+
+  /* Card industrial style */
+  .card-industrial {
+    @apply relative p-6 bg-card border-2 border-border;
+    @apply transition-all duration-300;
+  }
+
+  .card-industrial:hover {
+    @apply border-primary;
+    box-shadow: var(--glow-weak);
+  }
+
+  /* Concrete texture background */
+  .bg-concrete {
+    background: var(--concrete-overlay);
+    position: relative;
+  }
+
+  .bg-concrete::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+  }
+
+  /* Glow text */
+  .text-glow-yellow {
+    text-shadow: 0 0 20px hsl(42 85% 45% / 0.5);
+  }
+
+  .text-glow-red {
+    text-shadow: 0 0 20px hsl(0 75% 50% / 0.5);
+  }
+
+  /* Smoke effect */
+  .smoke-overlay {
+    position: relative;
+  }
+
+  .smoke-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      hsl(0 0% 5%) 0%,
+      transparent 50%,
+      hsl(0 0% 5% / 0.3) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Section divider */
+  .divider-industrial {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-primary to-transparent opacity-50;
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 0;
+  }
+
+  /* Animation utilities */
+  .animate-glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% {
+      box-shadow: var(--glow-weak);
+    }
+    50% {
+      box-shadow: var(--glow-yellow);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
   }
 }

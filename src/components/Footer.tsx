@@ -1,37 +1,41 @@
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="py-8 bg-card border-t border-border">
+    <footer className="py-12 bg-card border-t border-border">
       <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="text-2xl">🍔</span>
-            <span className="font-display text-xl text-primary text-glow-yellow">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <span className="text-3xl">🍔</span>
+            <span className="font-display text-2xl text-primary">
               BLACK BEEF
             </span>
           </div>
-          
-          <p className="text-muted-foreground text-sm">
-            © 2026 Black Beef. Todos os direitos reservados.
-          </p>
 
-          <div className="flex items-center gap-4">
+          <nav className="flex items-center gap-8">
             <a
-              href="https://wa.me/5511999999999"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
+              href="#cardapio"
+              className="font-heading text-muted-foreground hover:text-primary transition-colors uppercase tracking-wider"
             >
-              WhatsApp
+              Cardápio
             </a>
             <a
-              href="https://instagram.com/blackbeef"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
+              href="#combos"
+              className="font-heading text-muted-foreground hover:text-primary transition-colors uppercase tracking-wider"
             >
-              Instagram
+              Combos
             </a>
-          </div>
+            <a
+              href="#contato"
+              className="font-heading text-muted-foreground hover:text-primary transition-colors uppercase tracking-wider"
+            >
+              Contato
+            </a>
+          </nav>
+
+          <p className="text-muted-foreground text-sm">
+            © {currentYear} Black Beef. Todos os direitos reservados.
+          </p>
         </div>
       </div>
     </footer>
